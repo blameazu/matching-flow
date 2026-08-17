@@ -1,0 +1,388 @@
+\begin{frame}{\stitle{Bipartite Graph}}
+    \begin{definition}[二分圖(Bipartite Graph)]
+        對於一張圖 $G$
+
+        可以將每個點分為兩個集合 $X$ $Y$
+
+        使得每一條邊 $e$ 的兩端分別在 $X$ 與 $Y$ 當中
+
+        則稱圖 $G$ 為 \textbf{二分圖}
+    \end{definition}
+\end{frame}
+
+\begin{frame}{\stitle{Bipartite Graph}}
+    簡單來講就是連連看(然後可以連很多)
+
+    \centering
+    \begin{tikzpicture}
+        \vtx{1}{0}{0}
+        \vtx{2}{4}{0}
+        \vtx{3}{0}{1.5}
+        \vtx{4}{4}{1.5}
+        \vtx{5}{0}{3}
+        \vtx{6}{4}{3}
+        \vtx{7}{0}{4.5}
+        \vtx{8}{4}{4.5}
+
+        \edge{1}{2}
+        \edge{3}{6}
+        \edge{7}{4}
+        \edge{3}{4}
+        \edge{5}{8}
+        \edge{5}{2}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Matching on Bipartite Graph}}
+    當匹配在二分圖上發生時，就真的變成了連連看
+
+    \centering
+    \begin{tikzpicture}
+        \vtx{1}{0}{0}
+        \vtx{2}{4}{0}
+        \vtx{3}{0}{1.5}
+        \vtx{4}{4}{1.5}
+        \vtx{5}{0}{3}
+        \vtx{6}{4}{3}
+        \vtx{7}{0}{4.5}
+        \vtx{8}{4}{4.5}
+
+        \edgeC{1}{2}{red}
+        \edge{3}{6}
+        \edge{7}{4}
+        \edgeC{3}{4}{red}
+        \edgeC{5}{8}{red}
+        \edge{5}{2}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Augmenting Method}}
+    當我們想要找二分圖上的最大匹配時
+
+    我們可以透過剛剛的 Berge's Theorem
+
+    得出 \textbf{Augmenting Method}
+
+    \begin{enumerate}
+        \item{對於每個左側的未匹配點進行 DFS/BFS 找增廣路徑}
+        \item{假如找到增廣路徑 $p$，則進行增廣}
+        \item{做到所有左側的未匹配點找不到任何一條增廣路徑為止}
+    \end{enumerate}
+
+    為什麼對左側的未匹配點進行增廣即可(Why?)
+\end{frame}
+
+\begin{frame}{\stitle{Augmenting Method}}
+    對於 \textbf{Augmenting Method} 來講
+
+    時間複雜度就是 $O(\text{執行輪次} \times \text{單次尋找增廣路})$
+
+    而執行輪次很明顯會是 $O(\text{最大匹配數}) = O(\lvert V_{\text{left}} \rvert)$
+
+    單次尋找增廣路每次都得把左邊所有的點掃過一遍，並對於每個點進行整張圖的 DFS/BFS
+
+    所以複雜度為 $O(\lvert V_{\text{left}} \rvert \times (\lvert V \rvert + \lvert E \rvert))$
+\end{frame}
+
+\begin{frame}{\stitle{Augmenting Method}}
+    其實我們可以對於單次尋找增廣路進行改良
+
+    \begin{enumerate}
+        \item{對於 左側的點 $i : 1 \sim \lvert V_{\text{left}} \rvert$}
+        \item{對於 $i$ 進行 DFS/BFS 尋找增廣路徑 $p$}
+        \item{找到 $p$ 則進行增廣}
+    \end{enumerate}
+
+    為什麼不用回頭找未匹配點進行增廣(Why?)
+
+    這樣複雜度多少(?)
+\end{frame}
+
+\begin{frame}[fragile]{\stitle{Implements}}
+\begin{lstlisting}[language=C++]
+// n left, m right
+int ans = 0;
+vector<int> matched(m, -1), vis(n);
+int dfs(int id) {
+    vis[id] = 1;
+    for(auto &d : adj[id]) {
+        if(matched[d] == -1 || 
+           (!vis[matched[d]] && dfs(matched[d]))) {
+            matched[d] = id;
+            return 1;
+        }
+    }
+    return 0;
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{\stitle{Implements}}
+\begin{lstlisting}[language=C++]
+for(int i = 0; i < n; i++) {
+    fill(vis.begin(), vis.end(), 0);
+    ans += dfs(dfs, i);
+}
+cout << ans << '\n';
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{\stitle{Problem}}
+    \begin{problem}[CSES - School Dance]
+        學校中有 $n$ 個男生，$m$ 個女生
+
+        學校打算舉辦一場舞會
+
+        對於一個可以一起跳舞的 pair 來講，必須是一男一女
+
+        且舞會中的 pair 不會重複人，例如 A 男在兩個 pair 之中的情況是不會發生的
+
+        總共有 $k$ 個有可能可以組成的 pair
+
+        求最多可以湊成幾 pair? (要構解)
+
+        $1 \le n, m \le 500$
+
+        $1 \le k \le 1000$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Problem}}
+    \begin{problem}[TOJ 1120 我才是奶龍]
+        左邊 $N$ 點，右邊 $M$ 點
+
+        有 $K$ 個邊
+
+        求二分圖最大匹配
+
+        $1 \le N, M \le 10^5$
+
+        $1 \le K \le \min (N \times M, 2 \cdot 10^5)$
+    \end{problem}
+
+    有一個叫做 Hopcroft-Karp 的算法用 $O(\sqrt{\lvert V \rvert} \lvert E \rvert)$ 跑出二分圖最大匹配
+\end{frame}
+
+\begin{frame}{\stitle{Minimum Path Cover}}
+    \begin{problem}[TOJ 287 - 俄羅斯娃娃]
+        總共有 $n$ 個俄羅斯娃娃
+
+        有 $m$ 個可放入關係 $a \to b$
+
+        指的是編號為 $a$ 的俄羅斯娃娃可以直接被放入編號為 $b$ 的俄羅斯娃娃中
+
+        而一個俄羅斯娃娃中至多只能同時放入一個俄羅斯娃娃(不計算包含在那個俄羅斯娃娃中的俄羅斯娃娃)
+
+        求在最佳的放法中，能達成的最少俄羅斯娃娃數量(沒有被包含的)
+
+        $1 \le n \le 200$
+
+        $1 \le m \le n(n-1)$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Minimum Path Cover}}
+    把圖建出來，會發現其實是要求 Minimum Path Cover(最小路徑覆蓋)
+
+    \centering
+    \begin{tikzpicture}
+        \vtx{1}{1}{3}
+        \vtx{2}{7}{4}
+        \vtx{3}{2}{6}
+        \vtx{4}{4}{7}
+        \vtx{5}{3}{5}
+        \vtx{6}{4}{3}
+        \vtx{7}{6}{6}
+        \vtx{8}{5}{5}
+        \vtx{9}{6}{2}
+        \vtx{10}{7.5}{6.5}
+        \uncover<2->{
+            \vtxC{1}{1}{3}{red}
+            \vtxC{2}{7}{4}{yellow}
+            \vtxC{3}{2}{6}{green}
+            \vtxC{4}{4}{7}{blue}
+            \vtxC{5}{3}{5}{red}
+            \vtxC{6}{4}{3}{purple}
+            \vtxC{7}{6}{6}{yellow}
+            \vtxC{8}{5}{5}{blue}
+            \vtxC{9}{6}{2}{blue}
+            \vtxC{10}{7.5}{6.5}{pink}
+
+            \diredge{5}{1}
+            \diredge{7}{2}
+            \dashdiredge{8}{2}
+            \diredge{8}{4}
+            \dashdiredge{8}{6}
+            \diredge{9}{8}
+        }
+
+        \only<1> {
+            \diredge{5}{1}
+            \diredge{7}{2}
+            \diredge{8}{2}
+            \diredge{8}{4}
+            \diredge{8}{6}
+            \diredge{9}{8}
+        }
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Minimum Path Cover}}
+    觀察剛剛那張圖，會發現一些性質
+
+    \begin{itemize}
+        \item{每個節點至多一條出邊}
+        \item{每個節點至多一條入邊}
+        \item{答案為 $n - \text{實際選擇的邊數}$}
+    \end{itemize}
+
+    發現什麼了?
+\end{frame}
+
+\begin{frame}{\stitle{Minimum Path Cover}}
+    我們嘗試將每個點拆點為出點(L)以及入點(R)
+
+    \begin{columns}
+        \column{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.7, transform shape]
+            \bipartite{10}{10}
+            
+            \edge{L5}{R1}
+            \edge{L7}{R2}
+            \edge{L8}{R2}
+            \edge{L8}{R4}
+            \edge{L8}{R6}
+            \edge{L9}{R8}
+        \end{tikzpicture}
+
+        \column{0.6\textwidth}
+        因為要讓答案 $n - \text{選擇的邊}$ 最小
+
+        在這張圖上做最大匹配，剛好符合。
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Minimum Chain Cover}}
+    當題目改成了 Minimum Chain Cover
+
+    也就是在一般有向圖上鏈覆蓋(鏈與鏈之間可以重複點)
+    \vspace{0.5cm}
+
+    \begin{columns}
+        \column{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{1}{4}
+            \vtx{2}{3}{4}
+            \vtx{3}{2}{2}
+            \vtx{4}{1}{0}
+            \vtx{5}{3}{0}
+
+            \diredge{1}{3}
+            \diredge{2}{3}
+            \diredge{3}{4}
+            \diredge{3}{5}
+        \end{tikzpicture}
+        \column{0.6\textwidth}
+        \pause
+
+        \centering
+        只要將間接關係的邊也建出來就好
+
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{1.5}{0}
+            \vtx{3}{3}{0}
+            \vtx{4}{4.5}{0}
+            \vtx{5}{6}{0}
+
+            \diredge{1}{2}
+            \diredge{3}{2}
+            \diredge{3}{4}
+            \diredge{5}{4}
+
+            \pause
+            \dashdiredge[bend left=40]{1}{3}
+            \dashdiredge[bend left=40]{1}{4}
+            \dashdiredge[bend left=40]{1}{5}
+            \pause
+            \dashdiredge[bend left=40]{2}{4}
+            \dashdiredge[bend left=40]{2}{5}
+            \pause
+            \dashdiredge[bend left=40]{3}{5}
+        \end{tikzpicture}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Minimum Vertex Cover}}
+    \begin{problem}[最小點覆蓋(Minimum Vertex Cover)]
+        一張 $n$ 點 $m$ 邊的二分圖上
+
+        一個點集合 $S$，使得對於每一個邊的兩端至少一個點 $\in S$
+
+        則稱 $S$ 為點覆蓋集合
+
+        求最小點覆蓋集合大小為多少
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Minimum Vertex Cover}}
+    \begin{theorem}[Konig]
+        二分圖中，最小點覆蓋等於最大匹配。
+    \end{theorem}
+
+    證明有點複雜，背結論就好\pause
+
+    最小點覆蓋在一般圖上是 NP-Hard
+\end{frame}
+
+\begin{frame}{\stitle{Problems}}
+    \begin{problem}[TIOJ 1253 - 砲打皮皮]
+        有一個 $n \times n$ 的格子，有些格子上會有皮皮
+
+        每次操作，你可以選擇一行或一列消除上面的所有皮皮
+
+        求最少操作次數，將所有皮皮消除完
+
+        $1 \le n \le 1000$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Problems}}
+    \begin{problem}[CSES - Coin Grid]
+        有一個 $n \times n$ 的 grid，每個格子有可能為空，有可能有硬幣
+
+        每次操作，你可以選擇一行或一列消除上面的所有硬幣
+
+        求最少操作次數，將所有硬幣消除完(需要構解)
+
+        $1 \le n \le 100$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Maximum Independent Set}}
+    \begin{problem}[最大獨立集(Maximum Independent Set)]
+        一張 $n$ 點 $m$ 邊的二分圖上
+
+        求一個最大的集合 $S$ 使得集合中的點互相不能到達。
+    \end{problem}\pause
+
+    結論是在 最大獨立集 的補集為 最小點覆蓋
+
+    所以答案就是 $n - \text{最小點覆蓋}$
+\end{frame}
+
+\begin{frame}{\stitle{Maximum Independent Set}}
+    \begin{problem}[TOJ 796 - 西洋棋盤與騎士]
+        今天有 $N \times N$ 的棋盤
+
+        你有 $T$ 個障礙物
+
+        問最多可以放多少隻騎士，使得騎士不互相攻擊
+
+        $1 \le N \le 50$
+
+        $1 \le T \le N^2$
+    \end{problem}
+\end{frame}

@@ -1,0 +1,130 @@
+\begin{frame}{\stitle{Question}}
+    極大匹配很好確認
+
+    但我們要怎麼知道一個匹配是否為最大匹配呢?
+\end{frame}
+
+\begin{frame}{\stitle{Berge's Theorem}}
+    \begin{theorem}[Berge's Theorem]
+        對於圖 $G$ 的一個匹配 $M$ 來講
+
+        $M$ 是最大匹配 $\Leftrightarrow$ $M$ 在圖 $G$ 上不存在一條 \textbf{增廣路徑}
+    \end{theorem}
+\end{frame}
+
+\begin{frame}{\stitle{Alternating Path \& Augmenting Path}}
+    \begin{definition}[交錯路徑(Alternating Path)]
+        對於圖 $G$ 的一個匹配 $M$ 來講
+
+        當一條路徑 $p$ 經由交替的匹配邊、非匹配邊所組成的
+
+        則稱路徑 $p$ 為一條 \textbf{交錯路徑}
+    \end{definition}
+
+    \centering
+    \begin{tikzpicture}
+        \vtx{1}{0}{0}
+        \vtx{2}{1.5}{0}
+        \vtx{3}{3}{0}
+        \vtx{4}{4.5}{0}
+        \vtx{5}{6}{0}
+
+        \edgeC{1}{2}{red}
+        \edge{2}{3}
+        \edgeC{4}{3}{red}
+        \edge{4}{5}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Alternating Path \& Augmenting Path}}
+    \begin{definition}[增廣路徑(Augmenting Path)]
+        一條交替路徑 $p$ ，且始於未匹配點，終於未匹配點
+
+        則稱路徑 $p$ 為一條 \textbf{增廣路徑}
+    \end{definition}
+
+    \centering
+    \begin{tikzpicture}
+        \vtx{1}{0}{0}
+        \vtx{2}{1.5}{0}
+        \vtx{3}{3}{0}
+        \vtx{4}{4.5}{0}
+        \vtx{5}{6}{0}
+        \vtx{6}{7.5}{0}
+
+        \edge{1}{2}
+        \edgeC{2}{3}{red}
+        \edge{4}{3}
+        \edgeC{4}{5}{red}
+        \edge{5}{6}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Back to Berge's Theorem}}
+    \begin{theorem}[Berge's Theorem]
+        對於圖 $G$ 的一個匹配 $M$ 來講
+
+        $M$ 是最大匹配 $\Leftrightarrow$ $M$ 在圖 $G$ 上不存在一條 \textbf{增廣路徑}
+    \end{theorem}
+
+    \begin{columns}
+        \column{0.5\textwidth}
+
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+            \vtx{5}{2.5}{2.4}
+            \vtx{6}{-0.5}{1.8}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edgeC{2}{3}{red}
+            \edge{2}{4}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edge{3}{5}
+        \end{tikzpicture}
+
+        \column{0.5\textwidth}
+        在左側找到了一條增廣路徑($4 \to 2 \to 3 \to 5$)
+
+        所以左邊這個不是一個最大匹配
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Proof of Berge's Theorem}}
+    關於 Berge's Theorem 的證明，其實蠻簡單的
+
+    但講起來會比較花時間，而且在競程上你只要知道定理內容，不用理解怎麼 Prove 也可以活的很開心
+
+    \pause
+
+    這邊就講定理的 $\Rightarrow$ 證明
+
+    \begin{proof}[$M$ 是最大匹配 $\Rightarrow$ $M$ 在圖 $G$ 上不存在一條增廣路徑]
+        使用反證法。
+
+        假設 $M$ 為最大匹配，且 $M$ 在圖 $G$ 上存在一條增廣路徑 $p$
+
+        那麼我們可以 \textbf{翻轉整條增廣路徑}，使得 $M$ 的匹配數 $+1$
+
+        這與 $M$ 為最大匹配的假設矛盾。
+    \end{proof}
+\end{frame}
+
+\begin{frame}{\stitle{Find a Maximum Matching}}
+    根據 Berge's Theorem，我們直接得出結論了
+
+    要找一張圖 $G$ 的最大匹配 $M$
+
+    \begin{enumerate}
+        \item{找一條增廣路徑 $p$}
+        \item{翻轉路徑 $p$}
+        \item{做到直到找不到任何一條增廣路徑}
+    \end{enumerate}
+
+    而最大匹配數，就是 2. 操作次數 (Why?)
+\end{frame}

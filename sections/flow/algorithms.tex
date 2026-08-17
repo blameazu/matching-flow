@@ -1,0 +1,246 @@
+\begin{frame}{\stitle{Ford-Fulkerson Method}}
+    Ford-Fulkerson Method 的流程如下:
+
+    \begin{enumerate}
+        \item{找到一條 path $S \to T$(且整條路徑上的$C_f>0$)}
+        \item{計算這條 path 上的瓶頸流量(Bottleneck flow)}
+        \item{流一條瓶頸流量的路徑過去，並調整剩餘網路}
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{\stitle{Ford-Fulkerson Method}}
+    \begin{columns}
+        \column{0.4\textwidth}
+
+        \centering
+        \begin{tikzpicture}
+            \vtx{S}{0}{0}
+            \vtx{1}{1.5}{1}
+            \vtx{2}{1.5}{-1}
+            \vtx{T}{3}{0}
+
+            \only<1>{
+                \wdiredge{S}{1}{8}
+                \wdiredge{2}{T}{3}
+                \wdiredge{1}{2}{3}
+            }
+            \wdiredge{S}{2}{3}
+            \only<1-3>{
+                \wdiredge{1}{T}{7}
+            }
+            
+            \only<2>{
+                \Cwdiredge{S}{1}{8}{red}
+                \Cwdiredge{1}{2}{3}{red}
+                \Cwdiredge{2}{T}{3}{red}
+            }
+            \only<3>{
+                \wdiredge{S}{1}{5}
+            }
+            \only<3->{
+                \wdiredge{2}{T}{0}
+                \wdiredge{1}{2}{0}
+            }
+            \only<4>{
+                \Cwdiredge{S}{1}{5}{red}
+                \Cwdiredge{1}{T}{7}{red}
+            }
+            \only<5>{
+                \wdiredge{S}{1}{0}
+                \wdiredge{1}{T}{2}
+            }
+        \end{tikzpicture}
+        
+        \vspace{0.5cm}
+
+        \begin{tikzpicture}
+            \vtx{S}{0}{0}
+            \vtx{1}{1.5}{1}
+            \vtx{2}{1.5}{-1}
+            \vtx{T}{3}{0}
+
+            \only<1>{
+                \wdiredge{S}{1}{0}
+                \wdiredge{1}{2}{0}
+                \wdiredge{2}{T}{0}
+            }
+            \only<1-3>{
+                \wdiredge{1}{T}{0}
+            }
+            \wdiredge{S}{2}{0}
+
+            \only<2>{
+                \Cwdiredge{S}{1}{3}{blue}
+                \Cwdiredge{1}{2}{3}{blue}
+                \Cwdiredge{2}{T}{3}{blue}
+            }
+            \only<3>{
+                \wdiredge{S}{1}{3}
+            }
+            \only<3->{
+                \wdiredge{1}{2}{3}
+                \wdiredge{2}{T}{3}
+            }
+            \only<4>{
+                \Cwdiredge{S}{1}{8}{blue}
+                \Cwdiredge{1}{T}{5}{blue}
+            }
+            \only<5>{
+                \wdiredge{S}{1}{8}
+                \wdiredge{1}{T}{5}
+            }
+        \end{tikzpicture}
+        \column{0.6\textwidth}
+        \only<1>{
+            上面的是剩餘網路圖，下面的是最終流量圖
+        }
+
+        \only<2>{
+            首先找到一條路徑 $S \to 1 \to 2 \to T$
+
+            計算它的瓶頸流量為 $\min(8, 3, 4) = 3$
+
+            所以在下面的圖 $S \to 1 \to 2 \to T$ 流一條流量為 $3$ 的 path
+        }
+
+        \only<3>{
+            因為有流量流過去了，所以要將上面的剩餘網路調整一下
+        }
+        
+        \only<4>{
+            繼續做下去
+        }
+        \only<5>{
+            上面的剩餘網路圖沒辦法找到 path 了
+
+            代表著最終最大流是底下的 $8$ 嗎(?)
+        }
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Ford-Fulkerson Method}}
+    Ford-Fulkerson 跟你講，其實水流可以被推回去
+
+    所以在兩點之間，水管可以拆成往右流、往左流
+
+    \centering
+    \begin{tikzpicture}
+        \vtx{1}{0}{0}
+        \vtx{2}{3}{0}
+
+        \wdiredge[bend left=40]{1}{2}{4}
+        \wdiredge[bend left=40]{2}{1}{0}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Ford-Fulkerson Method}}
+    \centering
+    \begin{tikzpicture}
+        \vtx{S}{0}{0}
+        \vtx{1}{4}{3}
+        \vtx{2}{4}{-3}
+        \vtx{T}{8}{0}
+
+        \wdiredge[bend left=10]{S}{1}{8}
+        \wdiredge[bend left=10]{2}{T}{3}
+        \wdiredge[bend left=10]{1}{2}{3}
+        \wdiredge[bend left=10]{S}{2}{3}
+        \wdiredge[bend left=10]{1}{T}{7}
+        \pause
+
+        \wdiredge[bend left=10]{1}{S}{0}
+        \wdiredge[bend left=10]{T}{2}{0}
+        \wdiredge[bend left=10]{2}{1}{0}
+        \wdiredge[bend left=10]{2}{S}{0}
+        \wdiredge[bend left=10]{T}{1}{0}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Edmonds Karp}}
+    Ford-Fulkerson Method 的複雜度是與最大流大小掛鉤的偽多項式時間
+
+    而 Edmonds Karp 跟你講說用 BFS 做，複雜度是 $O(\lvert V \rvert \lvert E \rvert^2)$
+\end{frame}
+
+\begin{frame}[fragile]{\stitle{Edmonds Karp - Implements}}
+\begin{lstlisting}
+vector<vector<pair<int, int> > > adj(n+1);
+vector<int> Cf;
+void add_edge(int a, int b, int C) {
+    Cf.push_back(C);
+    f[a].push_back({b, Cf.size()-1});
+    Cf.push_back(0);
+    f[b].push_back({a, Cf.size()-1});
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{\stitle{Edmonds Karp - Implements}}
+\begin{lstlisting}
+vector<int> dis(n+1);
+vector<pair<int, int> > from(n+1);
+queue<int> qq;
+bool bfs() {
+    fill(dis.begin(), dis.end(), -1);
+    dis[S] = inf; qq.push(S);
+    while(qq.size()) {
+        int id = qq.front(); qq.pop();
+        for(auto &[nxt, eid] : f[id]) if(dis[nxt] == -1 && Cf[eid] > 0) {
+            dis[nxt] = min(dis[id], Cf[eid]);
+            from[nxt] = {id, eid};
+            qq.push(nxt);
+        }
+    }
+    return dis[T] != -1;
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{\stitle{Edmonds Karp - Implements}}
+\begin{lstlisting}
+int ans = 0;
+while(bfs()) {
+    int flow = dis[T];
+    ans += flow;
+    int now = T;
+    while(now != S) {
+        auto [last, eid] = from[now];
+        Cf[eid] -= flow;
+        Cf[eid^1] += flow;
+        now = last;
+    }
+}
+cout << ans << '\n';
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{\stitle{Problems}}
+    \begin{problem}[CSES - Download Speed]
+        有 $n$ 個電腦，$m$ 條網路線
+
+        每條網路線有它的最大流量 $c$
+
+        問假如在第 $n$ 台電腦想要下載第 $1$ 台電腦上傳的東西，最大流量是多少?
+
+        $1 \le n \le 500$
+
+        $1 \le m \le 1000$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Dinic}}
+    相較於 Edmonds Karp 來講
+    
+    Dinic 做了一些些優化
+
+    \begin{itemize}
+        \item{每次擴充的時候靠著 BFS level graph 做擴充}
+        \item{使用 DFS 進行多路增廣}
+        \item{剪枝掉某些根本不可能會走到的路徑}
+        \item{當前弧優化}
+    \end{itemize}
+
+    然後複雜度就達到了 $O(\lvert V \rvert ^2 \lvert E \rvert)$
+
+    實作跟證明可以去 cp-algorithms/graph/dinic 那邊看
+\end{frame}

@@ -1,0 +1,92 @@
+\begin{frame}{Intro}
+    這個東西有點難懂、抽象，而且不知道實際講課能不能教到這裡
+
+    所以我大概會嘗試現場畫畫來幫助大家理解(其實是懶得畫例圖了ㄏㄏ)
+\end{frame}
+
+\begin{frame}{\stitle{KM Algorithms}}
+    KM 算法，又稱匈牙利算法(Hungarian)
+
+    用來解決二分圖最大權完美匹配問題。\pause
+
+    \begin{definition}[Perfect Matching]
+        \textbf{完美匹配(Perfect Matching)} 指的是在 $n$ 點的圖上有著剛好 $\frac{n}{2}$ 個匹配數的匹配。
+    \end{definition}
+\end{frame}
+
+\begin{frame}{\stitle{Problem}}
+    \begin{problem}
+        一個完全二分圖，左邊 $n$ 個點，右邊 $n$ 個點
+    
+        選擇邊 $i, j$ 獲得 $w_{i, j}$
+
+        問完美匹配下，最多總共可以獲得多少
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Linear Programming}}
+    KM 的一切動作都基於一開始轉化問題的方式
+
+    而線性規劃跟你講說，題目其實等價(對偶)於
+
+    \begin{problem}
+        對於所有頂點設定一變數 $l(u)$
+
+        而對於所有邊 $i, j$ 來講，一定滿足 $l(i) + l(j) \le w_{i, j}$
+
+        在這個條件下，稱一條邊 $a, b$ 可選，僅發生於 $l(a) + l(b) = w_{a, b}$
+
+        在合理的變數 $l$ 分配下，對於所有可選邊進行匹配，發生完美匹配的邊，即為原問題的最佳匹配(最大權重完美匹配)
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Initial}}
+    對於新問題來講，首先滿足 $l(i) + l(j) \le w_{i, j}$ 是必要的
+
+    所以對於點 $u$(僅左邊的點) 來講，$l(u) = \max_x(w_{u, x})$
+
+    也就是將左邊的點權重先填上滿足條件的權重
+
+    而我們的目標則是將權重慢慢的挪到右邊的點權重上(在保證不破壞條件的情況下)
+\end{frame}
+
+\begin{frame}{\stitle{Process}}
+    一開始其實就會產生匹配樹(交錯路徑產生的樹)了
+
+    而我們可以透過 +, -, +, - 的方式下，使得匹配樹新增出其他邊
+
+    然後觀察到 $l(i) + l(j)$ 需要以逐步下降的方式才能合理的拿到所有可行邊(不然會漏掉)
+
+    所以當我們沒辦法在當前可行邊的狀況下進行增廣，那麼我們定義所有 $l(i) + l(j) - w(i, j) > 0$ 的最小值為 slackness
+
+    並且使用這個 slackness 調整我們的匹配樹，達成逐步下降
+\end{frame}
+
+\begin{frame}{\stitle{Time Complexity}}
+    透過以上的觀察，我們就可以以一般的二分圖匹配為基礎上
+
+    增加對於 slackness、l 的維護，解出二分圖最大權完美匹配問題了
+
+    而假如你是很暴力的維護 slackness，那麼你會得出 $O(n^4)$ 的複雜度
+
+    但假如你好好分析匹配樹對於 slackness 下的變化，那你可以得出 $O(n^3)$ 的複雜度
+\end{frame}
+
+\begin{frame}{\stitle{Transformation}}
+    當然，題目有時候需要點轉換
+
+    \begin{itemize}
+        \item{二分圖最大權匹配 $\to$ 二分圖最大權完美匹配}
+        \item{二分圖最小權匹配 $\to$ 二分圖最大權匹配}
+        \item{稀疏二分圖 $\to$ 完全二分圖}
+        \item{左右點不一樣的二分圖 $\to$ 左右點一樣的二分圖}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\stitle{Flow}}
+    其實流也可以解決二分圖最大權問題
+
+    轉成費用流模型，複雜度為 $O(nmf) = O(n \times n^2 \times n) = O(n^4)$
+
+    當然，在稀疏圖上，流的表現會更佳
+\end{frame}

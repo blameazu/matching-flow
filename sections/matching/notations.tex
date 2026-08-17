@@ -1,0 +1,390 @@
+\begin{frame}{\stitle{Matching}}
+    \begin{quote}
+        在圖論中，一個圖是一個\textbf{匹配}（或稱\textbf{獨立邊集}）是指這個圖之中，任意兩條邊都沒有公共的頂點。這時每個頂點都至多連出一條邊，而每一條邊都將一對頂點相匹配。
+
+    --- wikipedia
+    \end{quote}
+\end{frame}
+
+\begin{frame}{\stitle{Matching}}
+    \begin{columns}
+        \column{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edge{2}{3}
+            \edge{2}{4}
+            \edge{3}{4}
+        \end{tikzpicture}
+
+        \vspace{0.5cm}
+
+        \uncover<2->{
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edgeC{1}{2}{red}
+            \edgeC{1}{3}{red}
+            \edge{2}{3}
+            \edge{2}{4}
+            \edge{3}{4}
+        \end{tikzpicture}
+        }
+
+        \column{0.6\textwidth}
+        這是一張圖 $G$
+
+        邊集合 $E$ 為 $\{(1, 2), (1, 3), (2, 3), (2, 4), (3, 4)\}$
+
+        \vspace{1cm}
+        \pause
+
+        挑一些邊出來
+
+        變成一個 $E$ 的子集合 $E'$ $\{(1, 2), (1, 3)\}$
+
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Matching}}
+    \begin{columns}
+        \column{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edge{2}{3}
+            \edge{2}{4}
+            \edge{3}{4}
+        \end{tikzpicture}
+
+        \vspace{0.5cm}
+
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edgeC{1}{2}{red}
+            \edgeC{1}{3}{red}
+            \edge{2}{3}
+            \edge{2}{4}
+            \edge{3}{4}
+        \end{tikzpicture}
+
+        \column{0.6\textwidth}
+
+        很明顯，可以挑的子集合總共有 $2^{\lvert E \rvert}$ 個
+
+        對於所有的子集合可能，其中滿足以下條件的，就可以稱之為 \textbf{匹配}
+
+        \begin{itemize}
+            \item{任意兩條邊沒有公共的頂點}
+        \end{itemize}
+
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Matching -- Examples}}
+    \begin{columns}
+        \column{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edge{2}{3}
+            \edge{2}{4}
+            \edge{3}{4}
+        \end{tikzpicture}
+
+        \vspace{0.5cm}
+
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edgeC{1}{2}{red}
+            \edgeC{1}{3}{red}
+            \edge{2}{3}
+            \edge{2}{4}
+            \edge{3}{4}
+        \end{tikzpicture}
+
+        \column{0.6\textwidth}
+
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edge{1}{2}
+            \edgeC{1}{3}{red}
+            \edgeC{2}{3}{red}
+            \edge{2}{4}
+            \edge{3}{4}
+        \end{tikzpicture}
+
+        \vspace{0.5cm}
+
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+
+            \edge{1}{2}
+            \edgeC{1}{3}{red}
+            \edge{2}{3}
+            \edgeC{2}{4}{red}
+            \edge{3}{4}
+        \end{tikzpicture}
+
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Matched/Unmatched Vertex}}
+    \begin{definition}[匹配點/非匹配點(Matched/Unmatched Vertex)]
+        對於匹配 $M$ 來講
+
+        只要在任一條邊 $e \in M$ 的兩端上，這個點就稱為 \textbf{匹配點}
+
+        反之則稱為 \textbf{非匹配點}
+    \end{definition}
+
+    \begin{columns}
+
+        \column{0.5\textwidth}
+
+        \centering
+        \begin{tikzpicture}
+            \vtxC{1}{0}{0}{pink}
+            \vtxC{2}{2}{0}{pink}
+            \vtxC{3}{1}{1.6}{pink}
+            \vtxC{4}{3}{1.2}{yellow}
+            \vtxC{5}{2.5}{2.4}{yellow}
+            \vtxC{6}{-0.5}{1.8}{pink}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edgeC{2}{3}{red}
+            \edge{2}{4}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edge{3}{5}
+        \end{tikzpicture}
+
+        \column{0.5\textwidth}
+
+        \fbox{\color{pink}\textbf{粉色}} 的是匹配點
+
+        \fbox{\color{yellow}\textbf{黃色}} 的是非匹配點
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Matched/Unmatched Edge}}
+    \begin{definition}[匹配邊/非匹配邊(Matched/Unmatched Edge)]
+        對於匹配 $M$ 來講
+
+        在匹配 $M$ 中的邊，稱為 \textbf{匹配邊}
+
+        反之則稱為 \textbf{非匹配邊}
+    \end{definition}
+
+    \begin{columns}
+
+        \column{0.5\textwidth}
+
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+            \vtx{5}{2.5}{2.4}
+            \vtx{6}{-0.5}{1.8}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edgeC{2}{3}{red}
+            \edge{2}{4}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edge{3}{5}
+        \end{tikzpicture}
+
+        \column{0.5\textwidth}
+
+        \fbox{\color{red}\textbf{紅色}} 的是匹配邊
+
+        \fbox{\color{black}\textbf{黑色}} 的是非匹配邊
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Cardinality}}
+    \begin{definition}[匹配數(Cardinality)]
+        對於一個合法的匹配 $M$
+
+        $\lvert M \rvert$ 為他的 \textbf{匹配數}
+    \end{definition}
+
+    \begin{columns}
+        \column{0.5\textwidth}
+
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+            \vtx{5}{2.5}{2.4}
+            \vtx{6}{-0.5}{1.8}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edge{2}{3}
+            \edgeC{2}{4}{red}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edgeC{3}{5}{red}
+        \end{tikzpicture}
+
+        \column{0.5\textwidth}
+
+        左邊這張圖的匹配數是 $3$
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Maximal Matching \& Maximum Matching}}
+    \begin{definition}[極大匹配(Maximal Matching)]
+        對於一個匹配 $M$ 來講
+
+        不存在一條邊 $e$，使得 $e$ 沒有在 $M$ 中
+
+        並且可以加入 $M$ 中，使得 $M \cup \{e\}$ 也是個匹配
+        
+        則 $M$ 稱為 \textbf{極大匹配}
+    \end{definition}
+
+    \begin{columns}
+        \column{0.5\textwidth}
+
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+            \vtx{5}{2.5}{2.4}
+            \vtx{6}{-0.5}{1.8}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edge{2}{3}
+            \edgeC{2}{4}{red}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edgeC{3}{5}{red}
+        \end{tikzpicture}
+
+        \column{0.5\textwidth}
+
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+            \vtx{5}{2.5}{2.4}
+            \vtx{6}{-0.5}{1.8}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edgeC{2}{3}{red}
+            \edge{2}{4}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edge{3}{5}
+        \end{tikzpicture}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\stitle{Maximal Matching \& Maximum Matching}}
+    \begin{definition}[最大匹配(Maximum Matching)]
+        對於圖 $G$ 來講
+
+        所有的極大匹配所形成的集合 $\{M\}$
+
+        其中一個匹配 $M$ 的匹配數等於集合中的最大匹配數
+
+        則稱匹配 $M$ 為 \textbf{最大匹配}
+    \end{definition}
+\end{frame}
+
+\begin{frame}{\stitle{Maximal Matching \& Maximum Matching}}
+    \begin{columns}
+        \column{0.5\textwidth}
+
+        \centering
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+            \vtx{5}{2.5}{2.4}
+            \vtx{6}{-0.5}{1.8}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edge{2}{3}
+            \edgeC{2}{4}{red}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edgeC{3}{5}{red}
+        \end{tikzpicture}
+
+        \column{0.5\textwidth}
+
+        \begin{tikzpicture}
+            \vtx{1}{0}{0}
+            \vtx{2}{2}{0}
+            \vtx{3}{1}{1.6}
+            \vtx{4}{3}{1.2}
+            \vtx{5}{2.5}{2.4}
+            \vtx{6}{-0.5}{1.8}
+
+            \edge{1}{2}
+            \edge{1}{3}
+            \edgeC{2}{3}{red}
+            \edge{2}{4}
+            \edge{3}{4}
+            \edgeC{1}{6}{red}
+            \edge{3}{5}
+        \end{tikzpicture}
+    \end{columns}
+
+    左邊的匹配數為 $3$，右邊的為 $2$
+
+    同樣都是極大匹配，但是左邊的才是最大匹配
+\end{frame}

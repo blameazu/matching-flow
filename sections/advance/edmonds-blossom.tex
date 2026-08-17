@@ -1,0 +1,29 @@
+\begin{frame}{\stitle{Odd Cycle}}
+    前面章節已經提到奇環在一般圖上會導致 Augmenting Method 掛掉了
+
+    所以我們需要想辦法處理一下這個 special case\pause
+
+    對於一個 Odd Cycle 來講，每個點的狀態變得有些奇怪
+
+    可以從任何地方進入，也可以從任何地方出去
+
+    假如以二分圖染色的方式來看，就是兩種顏色染到的地方其實都可以進出
+\end{frame}
+
+\begin{frame}{\stitle{Flower}}
+    所以其實我們可以將一個奇環縮成一個點(花)
+
+    在跑 BFS 找 Augmenting Path 的時候，假如遇到奇環就把整個奇環縮成一朵花
+
+    然後繼續跑正常的 BFS
+
+    而真正要增廣整條路徑的時候，再把花內部的 path 處理一下
+
+    這樣我們就做完 Edmond's Blossom 了!
+\end{frame}
+
+\begin{frame}{\stitle{Easy?}}
+    簡短的概念，複雜的實作
+
+    \sout{然後北市賽出出來防破台}
+\end{frame}

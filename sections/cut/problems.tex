@@ -1,0 +1,67 @@
+\begin{frame}{\stitle{Problem 1}}
+    \begin{problem}[CSES - Police Chase]
+        有 $n$ 個十字路口，以及 $m$ 條道路
+
+        小偷在第 $1$ 個十字路口，他想要逃到第 $n$ 個十字路口搭船離開
+
+        問警察最少要封鎖幾條道路，才能抓到小偷?
+
+        $2 \le n \le 500$
+
+        $1 \le m \le 1000$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Problem 1}}
+    \begin{theorem}[Max-Flow Min-Cut Theorem]
+        最大流等於最小割
+    \end{theorem}
+
+    所以把圖建出來，跑最大流就好。
+\end{frame}
+
+\begin{frame}{\stitle{Problem 2}}
+    \begin{problem}[取 A 或取 B]
+        有 $N$ 個東西，二集合 $A$ $B$
+
+        對於第 $i$ 個物品，假如不放入 $A$ 集合會虧 $A_i$
+
+
+        假如不放入 $B$ 集合會虧 $B_i$
+
+        然後還有 $M$ 個衝突關係 $C_j, D_j$ 權重 $W_j$
+
+        假如物品 $C_j$ 與物品 $D_j$ 放在不同的集合，會導致虧 $W_j$
+
+        求最少會虧多少。
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Problem 2}}
+    對於網路流的題目來講，最難的是在怎麼建模
+
+    對於這題來講，我們可以思考看看他與最小割有什麼關聯?\pause
+
+    在圖論上，最小割就是找一種邊集合劃分方式，並且將這些邊加起來
+
+    所以我們只要找一個模型可以將題目的每個情況等價進去就好
+
+    而我們不妨假設只有兩個物品
+\end{frame}
+
+\begin{frame}{\stitle{Problem 2}}
+    \centering
+    \begin{tikzpicture}
+        \vtx{S}{0}{0}
+        \vtx{a}{2}{2}
+        \vtx{b}{3}{-2}
+        \vtx{T}{5}{0}
+
+        \wdiredge{S}{a}{$A_a$}
+        \wdiredge{a}{T}{$B_a$}
+        \wdiredge{S}{b}{$A_b$}
+        \wdiredge{b}{T}{$B_b$}
+        \wdiredge[bend left]{a}{b}{$W_j$}
+        \wdiredge[bend left]{b}{a}{$W_j$}
+    \end{tikzpicture}
+\end{frame}

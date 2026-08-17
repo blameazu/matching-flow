@@ -1,0 +1,29 @@
+\begin{frame}{\stitle{General Matching}}
+    \begin{problem}[TOJ 28 - 飢餓遊戲]
+        有 $N$ 個人，$M$ 個互相仇恨的關係
+
+        對於互相仇恨的兩個人來說，才能組一場捉對廝殺
+
+        對於每一對捉對廝殺不能有重複的人參加兩場比賽
+
+        問同時最多可以舉辦多少場捉對廝殺比賽
+
+        $1 \le N \le 5000$
+
+        $1 \le M \le 7000$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{Odd Cycle}}
+    為什麼二分圖的 Augmenting Method 不能用在一般圖最大匹配上(Why?)
+
+    一般圖相比二分圖多了一個奇環，在奇環上會發生什麼事情(Why?)\pause
+
+    可以拿來解決一般圖最大匹配的演算法有
+    
+    \begin{itemize}
+        \item{Edmond's Blossom $O(V^2 E) or O(VE^2)$}
+        \item{Tutte Matrix $O(V^3)$ \sout{$O(V^{2.37})$}}
+        \item{Micali-Vazirani $O(\sqrt{V}E)$}
+    \end{itemize}
+\end{frame}

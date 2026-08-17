@@ -1,0 +1,29 @@
+\begin{frame}{\stitle{Cut}}
+    \begin{definition}[割(Cut)]
+        對於一張網路圖 $G$ 來講
+
+        將所有的點分為兩個集合 $S$ $T$
+
+        使得 $S$ 與 $T$ 為兩個連通塊
+
+        稱這種點劃分方式為一種 \textbf{割}
+    \end{definition}\pause
+
+    \begin{definition}[割的容量(The weight of a cut)]
+        對於一個割來講，將 $S$ 到 $T$ 集合之間的邊的容量(只計算 $S \to T$ 的容量)加起來，就是割的容量
+
+        數學一點來講就是 $w(Cut) = \sum_{(u, v) \in E, u \in S, v \in T} C(u, v)$
+    \end{definition}
+\end{frame}
+
+\begin{frame}{\stitle{st-Cut}}
+    \begin{definition}[st-割(st-Cut)]
+        對於一種割，使得 $s$ 點屬於 $S$ 集合，$t$ 點屬於 $T$ 集合
+
+        這就稱為一種 \textbf{st-割}
+    \end{definition}
+
+    \begin{definition}[最小割(Min cut) \& st-最小割(st-Min Cut)]
+        最小割與 st-最小割 自然就是在所有割內找最小割容量的那些。
+    \end{definition}
+\end{frame}

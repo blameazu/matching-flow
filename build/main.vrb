@@ -1,0 +1,16 @@
+\frametitle{\stitle {Edmonds Karp - Implements}}
+\begin{lstlisting}
+int ans = 0;
+while(bfs()) {
+    int flow = dis[T];
+    ans += flow;
+    int now = T;
+    while(now != S) {
+        auto [last, eid] = from[now];
+        Cf[eid] -= flow;
+        Cf[eid^1] += flow;
+        now = last;
+    }
+}
+cout << ans << '\n';
+\end{lstlisting}

@@ -1,0 +1,36 @@
+\begin{frame}{\stitle{Problem}}
+    \begin{problem}[TOJ 25 - 新聞報導]
+        一個 $N$ 點 $M$ 邊的網路圖，每個邊多帶了一個權重 $c$
+
+        在滿足最大流的條件下，盡可能讓流上的權重加總最小
+
+        也就是 $\min \sum^e c_e \times f(e)$
+
+        $2 \le N \le 500$
+
+        $2 \le M \le 2000$
+
+        $0 < f \le 100$
+
+        $0 < c \le 100$
+    \end{problem}
+\end{frame}
+
+\begin{frame}{\stitle{SSP}}
+    SSP 方法跟你講說，把 Edmonds Karp 與 Dinic 在走最短路的 BFS 改成 SPFA
+
+    這樣可以達成 $O(nmf)$ 的偽多項式複雜度。
+
+    然後改成用 johnson 的話可以改成 $O((n + m)\log{n} f)$
+
+    BTW SSP 只能處理沒有負環的圖
+\end{frame}
+
+\begin{frame}{\stitle{Other Algorithms}}
+    \begin{itemize}
+        \item{Cycle Canceling 可以做到 $O(V^2E^2\log {V})$}
+        \item{Capacity Scaling 可以做到 $O(V^3 \log {V})$ 或者 $O(V E \log^2 {V})$}
+    \end{itemize}
+
+    然後都很難寫
+\end{frame}

@@ -1,0 +1,87 @@
+\begin{frame}{\stitle{Flow Network}}
+    \begin{definition}[網路流(Flow Network)]
+        一張有向圖 $G(V, E)$
+
+        有著兩個特殊點
+
+        \begin{itemize}
+            \item{源點(Source) $S$}
+            \item{匯點(Sink) $T$}
+        \end{itemize}
+    \end{definition}\pause
+
+    \begin{definition}[流量與容量(Flow \& Capcity)]
+        對於每一條邊($u \to v$)來講，多了兩個權重
+
+        \begin{itemize}
+            \item{流量 $f$}
+            \item{容量 $C$}
+        \end{itemize}
+
+        顯然的，$0 \le f \le C, C > 0$
+    \end{definition}
+\end{frame}
+
+\begin{frame}{\stitle{Flow Network}}
+    \begin{tikzpicture}
+        \vtx{S}{0}{0}
+        \vtx{2}{3}{0}
+        \vtx{3}{3}{-2}
+        \vtx{4}{3}{2}
+        \vtx{5}{6}{1}
+        \vtx{6}{6}{-1}
+        \vtx{T}{8}{0}
+
+        \wdiredge{S}{2}{0/7}
+        \wdiredge{S}{4}{0/8}
+        \wdiredge{S}{3}{0/2}
+        \wdiredge{4}{5}{0/5}
+        \wdiredge{2}{5}{0/9}
+        \wdiredge{3}{2}{0/5}
+        \wdiredge{3}{6}{0/6}
+        \wdiredge{2}{6}{0/8}
+        \wdiredge{5}{T}{0/7}
+        \wdiredge{6}{T}{0/1}
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\stitle{Flow}}
+    想像 $S$ 為會一直冒水的水龍頭，$T$ 為一直吸水的排水口
+
+    \begin{definition}[流(Flow)]
+        對於一張網路圖 $G$ 的邊流量集合 $f$，假如達成條件
+
+        \begin{itemize}
+            \item{邊基本原則，$0 \le f(u, v) \le C(u, v)$}
+            \item{流量守恆定律，$\sum_x f(x, u) = \sum_y f(u, y)$(除了$S, T$)}
+        \end{itemize}
+
+        則稱這個邊流量集合 $f$ 為 \textbf{流(flow)}
+    \end{definition}
+\end{frame}
+
+\begin{frame}{\stitle{Max flow}}
+    \begin{definition}[總流量]
+        對於一個流 $f$
+
+        總流量為 $\sum_x f(S, x)$ 或是 $\sum_y f(y, T)$
+    \end{definition}
+
+    明顯的
+    
+    \begin{definition}[最大流(Max Flow)]
+        最大流指的是一張網路圖 $G$ 中的所有流裡，總流量最大的那些流。
+    \end{definition}
+\end{frame}
+
+\begin{frame}{\stitle{Residual Network}}
+    \begin{definition}[Residual Capcity]
+        對於網路圖上的一條邊來講
+
+        定義剩餘流量(Residual Capcity) 為該條邊的容量減去流量 ($C_f = C - f$)
+    \end{definition}
+
+    可以簡單的想成 $C_f$ 指的就是整條水管\textbf{還可以多流通多少}
+
+    剩餘網路(Residual Network)對於等下要講的演算法，起到很大的作用
+\end{frame}
